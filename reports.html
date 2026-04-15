@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports - Library Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <div class="container">
+    <div class="sidebar">
+      <h2>Library MS</h2>
+      <nav>
+        <ul>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="books.html">Books</a></li>
+          <li><a href="members.html">Members</a></li>
+          <li><a href="transactions.html">Transactions</a></li>
+          <li><a href="reports.html" class="active">Reports</a></li>
+          <li><a href="settings.html">Settings</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="main-content">
+      <div class="header">
+        <h1>Reports</h1>
+        <button class="btn-secondary" onclick="logout()">Logout</button>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Books Issued This Month</h3>
+          <div class="number" id="books-issued-month">0</div>
+        </div>
+        <div class="card">
+          <h3>Books Returned This Month</h3>
+          <div class="number" id="books-returned-month">0</div>
+        </div>
+        <div class="card">
+          <h3>Overdue Books</h3>
+          <div class="number" id="overdue-books-report">0</div>
+        </div>
+        <div class="card">
+          <h3>Active Members</h3>
+          <div class="number" id="active-members-report">0</div>
+        </div>
+      </div>
+
+      <div class="chart-container">
+        <h3>Monthly Circulation Statistics</h3>
+        <canvas id="monthly-stats-chart"></canvas>
+      </div>
+
+      <div class="table-container">
+        <h3>Issued Books Report</h3>
+        <table id="issued-books-report">
+          <thead>
+            <tr>
+              <th>Book Title</th>
+              <th>Author</th>
+              <th>Times Issued</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Issued books report will be populated here -->
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-container">
+        <h3>Overdue Books Report</h3>
+        <table id="overdue-books-report">
+          <thead>
+            <tr>
+              <th>Book Title</th>
+              <th>Member</th>
+              <th>Due Date</th>
+              <th>Days Overdue</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Overdue books report will be populated here -->
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-container">
+        <h3>Member Activity Report</h3>
+        <table id="member-activity-report">
+          <thead>
+            <tr>
+              <th>Member Name</th>
+              <th>Books Borrowed</th>
+              <th>Books Returned</th>
+              <th>Current Borrowings</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Member activity report will be populated here -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/reports.js"></script>
+</body>
+</html>

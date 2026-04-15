@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Library Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <div class="container">
+    <div class="sidebar">
+      <h2>Library MS</h2>
+      <nav>
+        <ul>
+          <li><a href="dashboard.html" class="active">Dashboard</a></li>
+          <li><a href="books.html">Books</a></li>
+          <li><a href="members.html">Members</a></li>
+          <li><a href="transactions.html">Transactions</a></li>
+          <li><a href="reports.html">Reports</a></li>
+          <li><a href="settings.html">Settings</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="main-content">
+      <div class="header">
+        <div>
+          <h1>Dashboard</h1>
+          <p id="user-greeting" style="color: #7f8c8d; margin-top: 5px;"></p>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: center;">
+          <input type="text" id="global-search" placeholder="Search books, members...">
+          <button onclick="globalSearch()">Search</button>
+          <button class="btn-secondary" onclick="logout()" style="margin-left: 10px;">Logout</button>
+        </div>
+      </div>
+
+      <div id="alerts"></div>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Total Books</h3>
+          <div class="number" id="total-books">0</div>
+        </div>
+        <div class="card">
+          <h3>Available Books</h3>
+          <div class="number" id="available-books">0</div>
+        </div>
+        <div class="card">
+          <h3>Books Borrowed</h3>
+          <div class="number" id="borrowed-books">0</div>
+        </div>
+        <div class="card">
+          <h3>Total Members</h3>
+          <div class="number" id="total-members">0</div>
+        </div>
+        <div class="card">
+          <h3>Active Members</h3>
+          <div class="number" id="active-members">0</div>
+        </div>
+        <div class="card">
+          <h3>Overdue Books</h3>
+          <div class="number" id="overdue-books">0</div>
+        </div>
+      </div>
+
+      <div class="recent-transactions">
+        <h3>Recent Transactions</h3>
+        <div class="table-container">
+          <table id="recent-transactions">
+            <thead>
+              <tr>
+                <th>Member</th>
+                <th>Book</th>
+                <th>Borrow Date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Recent transactions will be populated here -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="chart-container">
+          <h3>Book Categories</h3>
+          <canvas id="category-chart"></canvas>
+        </div>
+        <div class="chart-container">
+          <h3>Monthly Circulation</h3>
+          <canvas id="circulation-chart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

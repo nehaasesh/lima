@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Members - Library Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/forms.css">
+</head>
+<body>
+  <div class="container">
+    <div class="sidebar">
+      <h2>Library MS</h2>
+      <nav>
+        <ul>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="books.html">Books</a></li>
+          <li><a href="members.html" class="active">Members</a></li>
+          <li><a href="transactions.html">Transactions</a></li>
+          <li><a href="reports.html">Reports</a></li>
+          <li><a href="settings.html">Settings</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="main-content">
+      <div class="header">
+        <h1>Members Management</h1>
+        <div style="display: flex; gap: 10px;">
+          <button onclick="showAddMemberForm()">Add New Member</button>
+          <button class="btn-secondary" onclick="logout()">Logout</button>
+        </div>
+      </div>
+
+      <div class="search-container">
+        <input type="text" id="search-members" placeholder="Search members by name, email, or phone" onkeyup="searchMembers()">
+      </div>
+
+      <div class="table-container">
+        <table id="members-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Status</th>
+              <th>Join Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Members will be populated here -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Member Modal -->
+  <div id="member-modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2 id="modal-title">Add New Member</h2>
+      <form id="member-form" class="form-container">
+        <input type="hidden" id="member-id">
+        <div class="form-group">
+          <label for="member-name">Name:</label>
+          <input type="text" id="member-name" required>
+        </div>
+        <div class="form-group">
+          <label for="member-email">Email:</label>
+          <input type="email" id="member-email" required>
+        </div>
+        <div class="form-group">
+          <label for="member-phone">Phone:</label>
+          <input type="tel" id="member-phone" required>
+        </div>
+        <div class="form-group">
+          <label for="member-status">Status:</label>
+          <select id="member-status" required>
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+          </select>
+        </div>
+        <div class="form-actions">
+          <button type="button" onclick="saveMember()">Save</button>
+          <button type="button" class="btn-secondary" onclick="closeModal()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/members.js"></script>
+</body>
+</html>

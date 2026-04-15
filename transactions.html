@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transactions - Library Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/forms.css">
+</head>
+<body>
+  <div class="container">
+    <div class="sidebar">
+      <h2>Library MS</h2>
+      <nav>
+        <ul>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="books.html">Books</a></li>
+          <li><a href="members.html">Members</a></li>
+          <li><a href="transactions.html" class="active">Transactions</a></li>
+          <li><a href="reports.html">Reports</a></li>
+          <li><a href="settings.html">Settings</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="main-content">
+      <div class="header">
+        <h1>Transactions</h1>
+        <div style="display: flex; gap: 10px;">
+          <button onclick="showIssueBookForm()">Issue Book</button>
+          <button class="btn-secondary" onclick="logout()">Logout</button>
+        </div>
+      </div>
+
+      <div class="search-container">
+        <input type="text" id="search-transactions" placeholder="Search transactions by member, book, or status" onkeyup="searchTransactions()">
+      </div>
+
+      <div class="table-container">
+        <table id="transactions-table">
+          <thead>
+            <tr>
+              <th>Member</th>
+              <th>Book</th>
+              <th>Borrow Date</th>
+              <th>Return Date</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Transactions will be populated here -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Transaction Modal -->
+  <div id="transaction-modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2 id="modal-title">Issue Book</h2>
+      <form id="transaction-form" class="form-container">
+        <input type="hidden" id="transaction-id">
+        <div class="form-group">
+          <label for="transaction-book">Book:</label>
+          <select id="transaction-book" required>
+            <option value="">Select Book</option>
+            <!-- Books will be populated here -->
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="transaction-member">Member:</label>
+          <select id="transaction-member" required>
+            <option value="">Select Member</option>
+            <!-- Members will be populated here -->
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="borrow-date">Borrow Date:</label>
+          <input type="date" id="borrow-date" required>
+        </div>
+        <div class="form-actions">
+          <button type="button" onclick="issueBook()">Issue Book</button>
+          <button type="button" class="btn-secondary" onclick="closeModal()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/transactions.js"></script>
+</body>
+</html>

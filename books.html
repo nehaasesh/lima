@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Books - Library Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/forms.css">
+</head>
+<body>
+  <div class="container">
+    <div class="sidebar">
+      <h2>Library MS</h2>
+      <nav>
+        <ul>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="books.html" class="active">Books</a></li>
+          <li><a href="members.html">Members</a></li>
+          <li><a href="transactions.html">Transactions</a></li>
+          <li><a href="reports.html">Reports</a></li>
+          <li><a href="settings.html">Settings</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="main-content">
+      <div class="header">
+        <h1>Books Management</h1>
+        <div style="display: flex; gap: 10px;">
+          <button onclick="showAddBookForm()">Add New Book</button>
+          <button class="btn-secondary" onclick="logout()">Logout</button>
+        </div>
+      </div>
+
+      <div class="search-container">
+        <input type="text" id="search-books" placeholder="Search books by title, author, category, or ISBN" onkeyup="searchBooks()">
+      </div>
+
+      <div class="table-container">
+        <table id="books-table">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Author</th>
+              <th>Category</th>
+              <th>ISBN</th>
+              <th>Quantity</th>
+              <th>Available</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Books will be populated here -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Book Modal -->
+  <div id="book-modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2 id="modal-title">Add New Book</h2>
+      <form id="book-form" class="form-container">
+        <input type="hidden" id="book-id">
+        <div class="form-group">
+          <label for="book-title">Title:</label>
+          <input type="text" id="book-title" required>
+        </div>
+        <div class="form-group">
+          <label for="book-author">Author:</label>
+          <input type="text" id="book-author" required>
+        </div>
+        <div class="form-group">
+          <label for="book-category">Category:</label>
+          <select id="book-category" required>
+            <option value="">Select Category</option>
+            <option value="Fiction">Fiction</option>
+            <option value="Science">Science</option>
+            <option value="History">History</option>
+            <option value="Romance">Romance</option>
+            <option value="Biography">Biography</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="book-isbn">ISBN:</label>
+          <input type="text" id="book-isbn" required>
+        </div>
+        <div class="form-group">
+          <label for="book-quantity">Quantity:</label>
+          <input type="number" id="book-quantity" min="1" required>
+        </div>
+        <div class="form-actions">
+          <button type="button" onclick="saveBook()">Save</button>
+          <button type="button" class="btn-secondary" onclick="closeModal()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/books.js"></script>
+</body>
+</html>
