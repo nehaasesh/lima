@@ -17,6 +17,7 @@ function displayBooks() {
   books.forEach(book => {
     const row = `
       <tr>
+        <td><img src="${book.image || ''}" width="60"></td>
         <td>${book.title}</td>
         <td>${book.author}</td>
         <td>${book.category}</td>
@@ -77,14 +78,21 @@ function saveBook() {
   }
 
   if (id) {
-    // Edit existing book
     const bookIndex = books.findIndex(b => b.id === parseInt(id));
     if (bookIndex !== -1) {
-      books[bookIndex] = { ...books[bookIndex], title, author, category, isbn, quantity };
+      books[bookIndex] = {
+        ...books[bookIndex],
+        title,
+        author,
+        category,
+        isbn,
+        quantity
+      };
     }
   } else {
-    // Add new book
     const newId = Math.max(...books.map(b => b.id), 0) + 1;
+
+    // 🔥 ADD IMAGE HERE
     books.push({
       id: newId,
       title,
@@ -92,7 +100,8 @@ function saveBook() {
       category,
       isbn,
       quantity,
-      available: quantity
+      available: quantity,
+      image: "https://limastorage12345.blob.core.windows.net/books/book1.jpg"
     });
   }
 
@@ -135,6 +144,7 @@ function displayFilteredBooks(filteredBooks) {
   filteredBooks.forEach(book => {
     const row = `
       <tr>
+        <td><img src="${book.image || ''}" width="60"></td>
         <td>${book.title}</td>
         <td>${book.author}</td>
         <td>${book.category}</td>
